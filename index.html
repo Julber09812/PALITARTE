@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mosaico con palitos de chupete online gratis | Palitarte</title>
+<meta name="description" content="Convierte tu imagen en un mosaico de palitos de chupete, de helado o de paleta: plano numerado, plantilla a tamaño real y vista 3D. Gratis.">
+<link rel="canonical" href="https://palitarte.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mosaico con palitos de chupete online gratis | Palitarte">
+<meta property="og:description" content="Sube una imagen y obtén el plano numerado para armarla con palitos de chupete, de helado o de paleta, con relieve y vista 3D.">
+<meta property="og:url" content="https://palitarte.vercel.app/">
+<meta property="og:image" content="https://palitarte.vercel.app/assets/og-image.png">
+<meta name="theme-color" content="#FF8A1F">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<!-- TODO (cookies): al activar AdSense, pega aquí el banner de consentimiento de cookies (CMP) que te indique Google. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261116">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./lib/vendor/three/three.module.min.js",
+    "three/addons/": "./lib/vendor/three/addons/"
+  }
+}
+</script>
+<script>
+  // Estadísticas de visitas de Vercel (anónimas, sin cookies). Solo en la web publicada.
+  (function () {
+    if (!/\.vercel\.app$/.test(location.hostname)) return;
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    var s = document.createElement('script');
+    s.defer = true;
+    s.src = '/_vercel/insights/script.js';
+    document.head.appendChild(s);
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Palitarte",
+  "url": "https://palitarte.vercel.app/",
+  "description": "Herramienta gratuita que convierte una imagen en un mosaico de palitos de chupete, de helado o de paleta, con plano numerado, plantilla a tamaño real, relieve por capas y vista 3D.",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Cualquiera (navegador web)",
+  "inLanguage": "es",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿Qué imágenes funcionan mejor para un mosaico de palitos?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Dibujos, caricaturas, logos y emojis con pocos colores y bordes claros. Las fotos también funcionan, pero conviene recortarlas, subir el nivel de detalle y elegir pocos colores." } },
+    { "@type": "Question", "name": "¿Funciona con palitos de helado o de paleta?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sí. Son los mismos palitos de madera de unos 11 cm por 1 cm; en cada país tienen otro nombre: palitos de chupete en Perú, de helado en Argentina o Chile y de paleta en México o Colombia." } },
+    { "@type": "Question", "name": "¿Cuántos palitos necesito?",
+      "acceptedAnswer": { "@type": "Answer", "text": "La herramienta calcula los palitos según el tamaño, el nivel de detalle y las capas de relieve, y recomienda comprar un 10 % extra por roturas." } },
+    { "@type": "Question", "name": "¿Puedo imprimir el plano a tamaño real?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sí. La plantilla a tamaño real se imprime en hojas A4, Carta o A3 a la medida exacta del mosaico: la pegas sobre el cartón y colocas los palitos encima." } },
+    { "@type": "Question", "name": "¿Puedo pintar solo con las témperas que tengo?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sí. Elige «Pinta con lo que tienes» y desmarca los colores que no tienes en tu caja: el mosaico usará solo los demás." } },
+    { "@type": "Question", "name": "¿Puedo usar bajalenguas en vez de palitos de chupete?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sí. Elige «Bajalenguas» en el tipo de palito: son más anchos, así que el mosaico sale más grande y con menos detalle." } },
+    { "@type": "Question", "name": "¿Cómo se le da relieve o profundidad al mosaico?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Activa «Dar relieve» y elige cuántas capas extra lleva cada color. Esas zonas se arman pegando más palitos encima de la base, siguiendo el plano de cada capa." } },
+    { "@type": "Question", "name": "¿Mi imagen se sube a internet?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Todo se calcula dentro de tu navegador. Tu imagen nunca sale de tu dispositivo." } }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#herramienta">Saltar a la herramienta</a>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Palitarte, inicio">
+    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FF8A1F"/><rect x="6" y="7.5" width="20" height="5" rx="2.5" fill="#FFF6E9"/><rect x="6" y="13.5" width="20" height="5" rx="2.5" fill="#1E3A5F"/><rect x="6" y="19.5" width="20" height="5" rx="2.5" fill="#FFF6E9"/></svg>
+    Palitarte
+  </a>
+  <nav class="top-nav" aria-label="Secciones">
+    <a class="pill-link" href="#como-funciona">Cómo funciona</a>
+    <a class="pill-link" href="#preguntas">Preguntas</a>
+  </nav>
+</header>
+
+<input type="file" id="file" accept="image/*" hidden>
+
+<main>
+  <section class="hero" aria-labelledby="titulo">
+    <div class="wordmark">
+      <span class="wm" aria-hidden="true">PALI</span>
+      <div class="stage" id="heroStage" role="img" aria-label="Vista 3D de tu mosaico de palitos. Puedes girarla arrastrando.">
+        <canvas id="hero2d"></canvas>
+        <div id="view3d"></div>
+      </div>
+      <span class="wm" aria-hidden="true">TARTE</span>
+    </div>
+    <p class="spin-hint">Gíralo con el mouse o con el dedo</p>
+    <h1 id="titulo">Convierte tu imagen en un mosaico de <span data-noun>palitos de chupete</span></h1>
+    <p class="sub">Sube un dibujo o una foto y obtén el plano numerado, la plantilla a tamaño real y la vista 3D. Gratis y sin registrarte.</p>
+    <div class="hero-actions">
+      <label class="btn-primary" for="file">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5v2Zm7-16-5 5h3v6h4V9h3l-5-5Z"/></svg>
+        Sube tu imagen
+      </label>
+      <span class="samples">
+        <span>o prueba:</span>
+        <button type="button" class="pill" data-sample="carita">Carita</button>
+        <button type="button" class="pill" data-sample="casa">Casa</button>
+        <button type="button" class="pill" data-sample="corazon">Corazón</button>
+      </span>
+    </div>
+    <p class="drop-hint">También puedes arrastrar la imagen a la página o pegarla con Ctrl+V.</p>
+    <p class="msg" id="msg" hidden></p>
+    <noscript><p class="noscript">Esta herramienta necesita JavaScript activado en tu navegador para funcionar.</p></noscript>
+  </section>
+
+  <section class="tool" id="herramienta" aria-label="Herramienta">
+    <aside class="panel">
+      <section>
+        <h2>Tu imagen</h2>
+        <div class="thumb-row">
+          <img id="thumb" alt="Imagen original" hidden>
+          <div class="thumb-actions">
+            <label class="pill" for="file">Cambiar imagen</label>
+            <button type="button" class="pill" id="cropBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17 15h2V7a2 2 0 0 0-2-2H9v2h8v8ZM7 17V1H5v4H1v2h4v10a2 2 0 0 0 2 2h10v4h2v-4h4v-2H7Z"/></svg>
+              Recortar
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Palito</h2>
+        <select id="stick" aria-label="Tipo de palito">
+          <option value="chupete">Palito de chupete (114 × 10 mm)</option>
+          <option value="bajalenguas">Bajalenguas (150 × 18 mm)</option>
+        </select>
+      </section>
+
+      <section>
+        <h2>Nivel de detalle</h2>
+        <input type="range" id="detail" min="1" max="10" value="4" aria-label="Nivel de detalle">
+        <div class="range-labels"><span>Simple</span><span>Detallado</span></div>
+        <p class="hint">Cada cuadro mide el ancho del palito: más detalle = figura más grande, más palitos y más colores.</p>
+      </section>
+
+      <section>
+        <h2>Colores</h2>
+        <div class="seg">
+          <label><input type="radio" name="color" value="pintado" checked> Los colores de la imagen</label>
+          <label><input type="radio" name="color" value="caja"> Pinta con lo que tienes (témperas)</label>
+          <label><input type="radio" name="color" value="madera"> Tonos de madera (teñido o quemado)</label>
+        </div>
+        <div class="caja" id="caja" hidden>
+          <p class="hint">Desmarca los colores que no tienes en tu caja.</p>
+          <div class="caja-chips" id="cajaChips"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="bg" checked> Quitar fondo</label>
+      </section>
+
+      <section>
+        <h2>Cómo se arma</h2>
+        <div class="seg">
+          <label><input type="radio" name="pieza" value="enteros" checked> Palitos enteros pintados</label>
+          <label><input type="radio" name="pieza" value="tiras"> Trozos de un solo color</label>
+          <label><input type="radio" name="pieza" value="cuadros"> Cuadritos cortados</label>
+        </div>
+        <div class="seg inline">
+          <label><input type="radio" name="orient" value="h" checked> Horizontal</label>
+          <label><input type="radio" name="orient" value="v"> Vertical</label>
+        </div>
+      </section>
+
+      <section>
+        <h2>Relieve</h2>
+        <label class="check first"><input type="checkbox" id="prof" checked> Dar relieve con capas extra</label>
+        <p class="hint">Elige la altura de cada color en la tabla de colores, debajo del plano.</p>
+      </section>
+
+      <details>
+        <summary>Ajustes avanzados</summary>
+        <div class="field">
+          <label for="cols">Columnas <output id="colsOut"></output></label>
+          <input type="range" id="cols" min="8" max="120">
+        </div>
+        <div class="field">
+          <label for="colors">Colores <output id="colorsOut"></output></label>
+          <input type="range" id="colors" min="2" max="13">
+        </div>
+        <div class="field">
+          <label for="tol">Tolerancia del fondo <output id="tolOut"></output></label>
+          <input type="range" id="tol" min="5" max="150">
+        </div>
+        <div class="field two">
+          <div>
+            <label for="largo">Largo total (mm)</label>
+            <input type="number" id="largo" min="20" max="400" step="1">
+          </div>
+          <div>
+            <label for="util">Largo recto (mm)</label>
+            <input type="number" id="util" min="10" max="400" step="1">
+          </div>
+        </div>
+        <div class="field two">
+          <div>
+            <label for="ancho">Ancho (mm)</label>
+            <input type="number" id="ancho" min="3" max="40" step="0.5">
+          </div>
+          <div>
+            <label for="grosor">Grosor (mm)</label>
+            <input type="number" id="grosor" min="0.5" max="10" step="0.1">
+          </div>
+        </div>
+      </details>
+    </aside>
+
+    <section class="result" aria-labelledby="plano-titulo">
+      <div class="stats" id="stats"></div>
+      <p class="note" id="note"></p>
+      <div class="plan-head">
+        <h2 id="plano-titulo">Tu mosaico</h2>
+        <div class="plan-actions">
+          <button type="button" class="pill" id="editBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 14a3 3 0 0 0-3 3c0 1.31-1.16 2-2 2 .92 1.22 2.49 2 4 2a4 4 0 0 0 4-4 3 3 0 0 0-3-3Zm13.71-9.37-1.34-1.34a1 1 0 0 0-1.41 0L9 12.25 11.75 15l8.96-8.96a1 1 0 0 0 0-1.41Z"/></svg>
+            Corregir a mano
+          </button>
+          <button type="button" class="pill" id="shareBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A2.99 2.99 0 1 0 15 5c0 .24.04.47.09.7L8.04 9.81a3 3 0 1 0 0 4.38l7.12 4.16c-.05.21-.08.43-.08.65A2.92 2.92 0 1 0 18 16.08Z"/></svg>
+            Compartir
+          </button>
+          <button type="button" class="btn-primary small" id="export">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5v2Zm14-11h-4V3H9v6H5l7 7 7-7Z"/></svg>
+            Descargar
+          </button>
+        </div>
+      </div>
+
+      <div class="edit-bar" id="editBar" hidden>
+        <div class="edit-row">
+          <span class="edit-label">Pincel:</span>
+          <div class="brush-chips" id="brushChips"></div>
+        </div>
+        <div class="edit-row">
+          <button type="button" class="pill" id="undoBtn">Deshacer</button>
+          <button type="button" class="btn-primary small" id="editDone">Listo</button>
+        </div>
+        <p class="hint">Elige un color y toca o arrastra sobre el plano. Si cambias la imagen, el detalle o los colores, las correcciones se borran.</p>
+      </div>
+
+      <div class="layer-tabs" id="layerTabs" role="group" aria-label="Capa" hidden></div>
+      <div class="viewer" id="viewer">
+        <div class="viewer-bar">
+          <div class="zoom-ctl" id="zoomCtl" role="group" aria-label="Tamaño del plano">
+            <button type="button" data-zoom="-1" aria-label="Alejar el plano">−</button>
+            <button type="button" data-zoom="0">Ajustar</button>
+            <button type="button" data-zoom="1" aria-label="Acercar el plano">+</button>
+            <button type="button" id="maxBtn" aria-label="Pantalla completa" title="Pantalla completa">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 14H5v5h5v-2H7v-3Zm-2-4h2V7h3V5H5v5Zm12 7h-3v2h5v-5h-2v3ZM14 5v2h3v3h2V5h-5Z"/></svg>
+            </button>
+          </div>
+          <div class="view-toggle" role="group" aria-label="Cómo ver tu mosaico">
+            <button type="button" data-pv="plano" aria-pressed="true">Plano con números</button>
+            <button type="button" data-pv="3d" aria-pressed="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.3 6.6 3.7L12 11.7 5.4 8 12 4.3ZM5 9.7l6 3.4v6.6l-6-3.4V9.7Zm8 10v-6.6l6-3.4v6.6l-6 3.4Z"/></svg>
+              3D
+            </button>
+          </div>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="out" hidden></canvas>
+          <div id="detail3d" hidden>
+            <p id="detail3dMsg" hidden></p>
+          </div>
+          <p id="empty">Sube una imagen o elige un ejemplo.</p>
+        </div>
+        <p class="view-hint" id="viewHint" hidden>Arrástralo para girarlo. Usa la rueda del mouse (o dos dedos) para acercarte.</p>
+      </div>
+      <div class="legend" id="legend"></div>
+    </section>
+  </section>
+
+  <div class="wrap">
+    <p class="privacy">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>
+      <span><strong>100 % privado:</strong> tu imagen se procesa en tu dispositivo y no se sube a ningún servidor.</span>
+    </p>
+    <p class="limits">Funciona mejor con dibujos, logos y emojis de pocos colores. Admite hasta 120 columnas y 13 colores. El número de palitos es una estimación: compra siempre algunos de más.</p>
+
+    <!-- PEGA AQUÍ TU CÓDIGO DE ADSENSE (bloque horizontal bajo la herramienta) -->
+    <div class="ad-slot ad-leaderboard" aria-hidden="true"><span>Publicidad</span></div>
+
+    <section class="content" id="como-funciona">
+      <h2>Cómo funciona</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-n">1</span>
+          <h3>Sube tu imagen</h3>
+          <p>Un dibujo, un logo o una foto. Recórtala para quedarte con lo importante, o prueba con los ejemplos.</p>
+        </li>
+        <li>
+          <span class="step-n">2</span>
+          <h3>Ajusta el detalle</h3>
+          <p>Elige el palito, los colores de tu caja de témperas y si lleva relieve. Verás al instante cuántos palitos necesitas.</p>
+        </li>
+        <li>
+          <span class="step-n">3</span>
+          <h3>Descarga e imprime</h3>
+          <p>Descarga la guía paso a paso o la plantilla a tamaño real en A4, Carta o A3, y arma tu mosaico capa por capa.</p>
+        </li>
+      </ol>
+
+      <h2>Mosaicos con palitos de chupete, de helado o de paleta: guía rápida</h2>
+      <p>Un mosaico de palitos es una imagen armada con palitos de madera pegados uno al lado del otro sobre una base de cartón. En cada país tienen otro nombre: palitos de chupete en Perú, palitos de helado en Argentina, Chile o España y palitos de paleta en México o Colombia, pero son los mismos palitos de unos 11 cm por 1 cm. Es una manualidad clásica en el colegio porque son baratos, fáciles de pintar y no necesitan herramientas especiales. Lo difícil siempre ha sido pasar un dibujo a los palitos sin que se deforme: esta herramienta hace ese cálculo por ti.</p>
+      <p><strong>Palitos enteros pintados.</strong> Es la forma más rápida de armar. Los palitos se colocan en filas, desfasados como los ladrillos de una pared para que el mosaico quede firme, y cada palito se pinta por tramos siguiendo los números del plano. Así casi no hay que cortar.</p>
+      <p><strong>Trozos de un solo color.</strong> Cada trozo de palito lleva un único color y se corta donde cambia el color de la imagen. Se pinta más fácil (un palito, un color), pero hay más cortes. Los cuadritos cortados dan el aspecto de un mosaico clásico, aunque son la opción más laboriosa.</p>
+      <p><strong>Plantilla a tamaño real.</strong> Imprime el plano a la medida exacta del mosaico, en una o varias hojas A4, Carta o A3. Pega la plantilla sobre el cartón y coloca los palitos encima: no hace falta medir nada. Imprime siempre al 100 % («tamaño real»), sin «ajustar a la página».</p>
+      <p><strong>Relieve.</strong> Para que el mosaico tenga profundidad, algunos colores pueden llevar una o más capas extra de palitos pegadas encima de la base. Por ejemplo, en una carita los ojos y la boca pueden sobresalir. La guía trae una página por capa y la vista 3D te muestra cómo quedará.</p>
+      <p><strong>Consejos.</strong> Usa cola blanca o silicona fría para pegar, y pinta los palitos antes de pegarlos con témpera o acrílico. Si solo tienes una caja de témperas escolar, elige «Pinta con lo que tienes». Mide el grosor real de tus palitos: varía según la marca, y en los ajustes avanzados puedes poner las medidas exactas.</p>
+
+      <!-- PEGA AQUÍ TU CÓDIGO DE ADSENSE (bloque dentro del contenido) -->
+      <div class="ad-slot ad-content" aria-hidden="true"><span>Publicidad</span></div>
+
+      <h2 id="preguntas">Preguntas frecuentes</h2>
+      <div class="faq">
+        <details>
+          <summary>¿Qué imágenes funcionan mejor para un mosaico de palitos?</summary>
+          <p>Dibujos, caricaturas, logos y emojis con pocos colores y bordes claros. Las fotos también funcionan, pero conviene recortarlas, subir el nivel de detalle y elegir pocos colores.</p>
+        </details>
+        <details>
+          <summary>¿Funciona con palitos de helado o de paleta?</summary>
+          <p>Sí. Son los mismos palitos de madera de unos 11 cm por 1 cm; en cada país tienen otro nombre: palitos de chupete en Perú, de helado en Argentina o Chile y de paleta en México o Colombia.</p>
+        </details>
+        <details>
+          <summary>¿Cuántos palitos necesito?</summary>
+          <p>La herramienta calcula los palitos según el tamaño, el nivel de detalle y las capas de relieve, y recomienda comprar un 10 % extra por roturas.</p>
+        </details>
+        <details>
+          <summary>¿Puedo imprimir el plano a tamaño real?</summary>
+          <p>Sí. La plantilla a tamaño real se imprime en hojas A4, Carta o A3 a la medida exacta del mosaico: la pegas sobre el cartón y colocas los palitos encima.</p>
+        </details>
+        <details>
+          <summary>¿Puedo pintar solo con las témperas que tengo?</summary>
+          <p>Sí. Elige «Pinta con lo que tienes» y desmarca los colores que no tienes en tu caja: el mosaico usará solo los demás.</p>
+        </details>
+        <details>
+          <summary>¿Puedo usar bajalenguas en vez de palitos de chupete?</summary>
+          <p>Sí. Elige «Bajalenguas» en el tipo de palito: son más anchos, así que el mosaico sale más grande y con menos detalle.</p>
+        </details>
+        <details>
+          <summary>¿Cómo se le da relieve o profundidad al mosaico?</summary>
+          <p>Activa «Dar relieve» y elige cuántas capas extra lleva cada color. Esas zonas se arman pegando más palitos encima de la base, siguiendo el plano de cada capa.</p>
+        </details>
+        <details>
+          <summary>¿Mi imagen se sube a internet?</summary>
+          <p>No. Todo se calcula dentro de tu navegador. Tu imagen nunca sale de tu dispositivo.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <p>© 2026 Palitarte</p>
+  <nav aria-label="Legal">
+    <a href="privacidad.html">Privacidad y cookies</a>
+    <a href="aviso-legal.html">Aviso legal</a>
+  </nav>
+</footer>
+
+<!-- Ventana: descargar -->
+<dialog id="dlDialog" class="dlg" aria-labelledby="dlTitle">
+  <form method="dialog" class="dlg-body">
+    <h2 id="dlTitle">Descargar tu mosaico</h2>
+    <fieldset>
+      <legend>¿Qué quieres descargar?</legend>
+      <label class="opt"><input type="radio" name="dlType" value="guia" checked><span><b>Guía paso a paso (PDF)</b><small>Portada, materiales y una página por capa con el plano numerado.</small></span></label>
+      <label class="opt"><input type="radio" name="dlType" value="plantilla"><span><b>Plantilla a tamaño real (PDF)</b><small>Se imprime a la medida exacta: pégala sobre el cartón y coloca los palitos encima.</small></span></label>
+      <label class="opt"><input type="radio" name="dlType" value="png"><span><b>Imagen del plano (PNG)</b><small>Para verla en el celular o la tableta.</small></span></label>
+      <button type="button" class="opt soon" data-soon="mural"><span><b>Mural de clase</b><small>Divide un mosaico grande en partes, una por alumno o por grupo.</small></span><em>Premium · Próximamente</em></button>
+    </fieldset>
+    <fieldset id="paperSet">
+      <legend>Tamaño de hoja</legend>
+      <div class="papers">
+        <label><input type="radio" name="paper" value="a4" checked> A4</label>
+        <label><input type="radio" name="paper" value="carta"> Carta</label>
+        <label><input type="radio" name="paper" value="a3"> A3</label>
+        <button type="button" class="soon" data-soon="a2">A2 <em>Premium</em></button>
+        <button type="button" class="soon" data-soon="a1">A1 <em>Premium</em></button>
+      </div>
+      <p class="hint" id="paperHint"></p>
+    </fieldset>
+    <p class="dlg-msg" id="dlMsg" hidden></p>
+    <div class="dlg-actions">
+      <button type="submit" value="cancel" class="pill">Cancelar</button>
+      <button type="button" id="dlGo" class="btn-primary">Descargar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Ventana: próximamente -->
+<dialog id="soonDialog" class="dlg" aria-labelledby="soonTitle">
+  <form method="dialog" class="dlg-body">
+    <p class="soon-badge">Premium · Próximamente</p>
+    <h2 id="soonTitle">Muy pronto</h2>
+    <p id="soonText"></p>
+    <p id="soonForm" hidden></p>
+    <div class="dlg-actions">
+      <button type="submit" class="btn-primary">Entendido</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Ventana: recortar -->
+<dialog id="cropDialog" class="dlg wide" aria-labelledby="cropTitle">
+  <div class="dlg-body">
+    <h2 id="cropTitle">Recorta tu imagen</h2>
+    <p class="hint">Arrastra el recuadro o sus esquinas para quedarte solo con lo que quieres convertir.</p>
+    <div class="crop-area" id="cropArea">
+      <canvas id="cropImg"></canvas>
+      <div class="crop-box" id="cropBox">
+        <span data-h="nw"></span><span data-h="ne"></span><span data-h="sw"></span><span data-h="se"></span>
+      </div>
+    </div>
+    <div class="dlg-actions">
+      <button type="button" class="pill" id="cropAll">Usar la imagen completa</button>
+      <button type="button" class="pill" id="cropCancel">Cancelar</button>
+      <button type="button" class="btn-primary" id="cropOk">Recortar</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script defer src="app.js?v=20261116"></script>
+<script defer src="recorte.js?v=20261116"></script>
+<script defer src="descargas.js?v=20261116"></script>
+<script defer src="vista3d.js?v=20261116"></script>
+</body>
+</html>
