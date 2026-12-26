@@ -1,6 +1,7 @@
 /*
  * Vistas 3D del mosaico (script clásico, IIFE):
- *   1. Título «PALI [mosaico] TARTE»: fondo transparente, se mece solo.
+ *   1. Título (opcional, si existe #view3d): fondo transparente, se mece solo.
+ *      La portada actual usa mesa.js en su lugar.
  *   2. Recuadro bajo los ajustes (botón «3D»): sobre su base de cartón, con
  *      sombras, se gira y se acerca.
  * El motor 3D (three.js, guardado en lib/vendor) se carga una sola vez, justo
@@ -302,6 +303,9 @@
     refreshDetail();
   });
   window.__PALITOS3D__ = {
+    // Para la mesa de la portada (mesa.js): mismo motor y mismas piezas.
+    engine: async () => { await loadEngine(); return THREE; },
+    buildGroup,
     state: () => ({
       started, loaded: !!THREE, noWebGL: webglOk === false,
       built: !!(hero && hero.builtFor), meshes: hero ? hero.state().meshes : 0,

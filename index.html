@@ -11,13 +11,13 @@
 <meta property="og:description" content="Sube una imagen y obtén el plano numerado para armarla con palitos de chupete, de helado o de paleta, con relieve y vista 3D.">
 <meta property="og:url" content="https://palitarte.vercel.app/">
 <meta property="og:image" content="https://palitarte.vercel.app/assets/og-image.png">
-<meta name="theme-color" content="#FF8A1F">
+<meta name="theme-color" content="#F3F3F0">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <!-- TODO (cookies): al activar AdSense, pega aquí el banner de consentimiento de cookies (CMP) que te indique Google. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261116">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..900&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261225">
 <script type="importmap">
 {
   "imports": {
@@ -79,11 +79,11 @@
 <a class="skip-link" href="#herramienta">Saltar a la herramienta</a>
 
 <header class="top">
-  <a class="brand" href="./" aria-label="Palitarte, inicio">
+  <a class="brand" data-estorbo="2" href="./" aria-label="Palitarte, inicio">
     <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FF8A1F"/><rect x="6" y="7.5" width="20" height="5" rx="2.5" fill="#FFF6E9"/><rect x="6" y="13.5" width="20" height="5" rx="2.5" fill="#1E3A5F"/><rect x="6" y="19.5" width="20" height="5" rx="2.5" fill="#FFF6E9"/></svg>
     Palitarte
   </a>
-  <nav class="top-nav" aria-label="Secciones">
+  <nav class="top-nav" data-estorbo="0" aria-label="Secciones">
     <a class="pill-link" href="#como-funciona">Cómo funciona</a>
     <a class="pill-link" href="#preguntas">Preguntas</a>
   </nav>
@@ -92,33 +92,37 @@
 <input type="file" id="file" accept="image/*" hidden>
 
 <main>
-  <section class="hero" aria-labelledby="titulo">
-    <div class="wordmark">
-      <span class="wm" aria-hidden="true">PALI</span>
-      <div class="stage" id="heroStage" role="img" aria-label="Vista 3D de tu mosaico de palitos. Puedes girarla arrastrando.">
-        <canvas id="hero2d"></canvas>
-        <div id="view3d"></div>
+  <section class="hero" id="portada" aria-labelledby="titulo">
+    <p class="gigante" aria-hidden="true"><span data-estorbo="-6">Pali</span><span data-estorbo="-6">tarte</span></p>
+    <canvas id="mesaFoto" aria-hidden="true"></canvas>
+    <div id="mesa3d" aria-hidden="true"></div>
+    <div class="copia">
+      <h1 id="titulo" data-estorbo="4">Convierte tu imagen en un mosaico de <span data-noun>palitos de chupete</span></h1>
+      <p class="sub" data-estorbo="4">Sube un dibujo o una foto y obtén el plano numerado, la plantilla a tamaño real y la vista 3D. Gratis y sin registrarte.</p>
+      <div class="hero-actions" data-estorbo="10">
+        <label class="btn-primary" for="file" tabindex="0" role="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5v2Zm7-16-5 5h3v6h4V9h3l-5-5Z"/></svg>
+          Sube tu imagen
+        </label>
+        <a class="btn-plano" href="#resultado">Ver el plano</a>
       </div>
-      <span class="wm" aria-hidden="true">TARTE</span>
+      <p class="drop-hint" data-estorbo="4">También puedes arrastrar la imagen a la página o pegarla con Ctrl+V.</p>
+      <p class="msg" id="msg" role="alert" hidden></p>
+      <noscript><p class="noscript">Esta herramienta necesita JavaScript activado en tu navegador para funcionar.</p></noscript>
     </div>
-    <p class="spin-hint">Gíralo con el mouse o con el dedo</p>
-    <h1 id="titulo">Convierte tu imagen en un mosaico de <span data-noun>palitos de chupete</span></h1>
-    <p class="sub">Sube un dibujo o una foto y obtén el plano numerado, la plantilla a tamaño real y la vista 3D. Gratis y sin registrarte.</p>
-    <div class="hero-actions">
-      <label class="btn-primary" for="file">
-        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5v2Zm7-16-5 5h3v6h4V9h3l-5-5Z"/></svg>
-        Sube tu imagen
-      </label>
-      <span class="samples">
-        <span>o prueba:</span>
-        <button type="button" class="pill" data-sample="carita">Carita</button>
-        <button type="button" class="pill" data-sample="casa">Casa</button>
-        <button type="button" class="pill" data-sample="corazon">Corazón</button>
-      </span>
+    <div class="dock" data-estorbo="4">
+      <p class="dock-hint">Arrastra una pieza o tócala para que salte</p>
+      <div class="samples" role="group" aria-label="Ejemplos">
+        <button type="button" class="pill" data-sample="carita"><i style="background:#FFCC00"></i>Carita</button>
+        <button type="button" class="pill" data-sample="casa"><i style="background:#C0392B"></i>Casa</button>
+        <button type="button" class="pill" data-sample="corazon"><i style="background:#F06EAA"></i>Corazón</button>
+      </div>
+      <div class="juego" role="group" aria-label="Mover las piezas">
+        <button type="button" class="pill" id="sacudir">Sacudir</button>
+        <button type="button" class="pill" id="masPalitos">Más palitos</button>
+        <button type="button" class="pill" id="ordenar">Ordenar</button>
+      </div>
     </div>
-    <p class="drop-hint">También puedes arrastrar la imagen a la página o pegarla con Ctrl+V.</p>
-    <p class="msg" id="msg" hidden></p>
-    <noscript><p class="noscript">Esta herramienta necesita JavaScript activado en tu navegador para funcionar.</p></noscript>
   </section>
 
   <section class="tool" id="herramienta" aria-label="Herramienta">
@@ -222,7 +226,7 @@
       </details>
     </aside>
 
-    <section class="result" aria-labelledby="plano-titulo">
+    <section class="result" id="resultado" aria-labelledby="plano-titulo">
       <div class="stats" id="stats"></div>
       <p class="note" id="note"></p>
       <div class="plan-head">
@@ -297,33 +301,37 @@
     <!-- PEGA AQUÍ TU CÓDIGO DE ADSENSE (bloque horizontal bajo la herramienta) -->
     <div class="ad-slot ad-leaderboard" aria-hidden="true"><span>Publicidad</span></div>
 
-    <section class="content" id="como-funciona">
+    <section class="content">
+      <div class="banda" id="como-funciona">
       <h2>Cómo funciona</h2>
       <ol class="steps">
         <li>
-          <span class="step-n">1</span>
+          <span class="step-n" aria-hidden="true"><i></i></span>
           <h3>Sube tu imagen</h3>
           <p>Un dibujo, un logo o una foto. Recórtala para quedarte con lo importante, o prueba con los ejemplos.</p>
         </li>
         <li>
-          <span class="step-n">2</span>
+          <span class="step-n" aria-hidden="true"><i></i><i></i></span>
           <h3>Ajusta el detalle</h3>
           <p>Elige el palito, los colores de tu caja de témperas y si lleva relieve. Verás al instante cuántos palitos necesitas.</p>
         </li>
         <li>
-          <span class="step-n">3</span>
+          <span class="step-n" aria-hidden="true"><i></i><i></i><i></i></span>
           <h3>Descarga e imprime</h3>
           <p>Descarga la guía paso a paso o la plantilla a tamaño real en A4, Carta o A3, y arma tu mosaico capa por capa.</p>
         </li>
       </ol>
+      </div>
 
       <h2>Mosaicos con palitos de chupete, de helado o de paleta: guía rápida</h2>
-      <p>Un mosaico de palitos es una imagen armada con palitos de madera pegados uno al lado del otro sobre una base de cartón. En cada país tienen otro nombre: palitos de chupete en Perú, palitos de helado en Argentina, Chile o España y palitos de paleta en México o Colombia, pero son los mismos palitos de unos 11 cm por 1 cm. Es una manualidad clásica en el colegio porque son baratos, fáciles de pintar y no necesitan herramientas especiales. Lo difícil siempre ha sido pasar un dibujo a los palitos sin que se deforme: esta herramienta hace ese cálculo por ti.</p>
-      <p><strong>Palitos enteros pintados.</strong> Es la forma más rápida de armar. Los palitos se colocan en filas, desfasados como los ladrillos de una pared para que el mosaico quede firme, y cada palito se pinta por tramos siguiendo los números del plano. Así casi no hay que cortar.</p>
-      <p><strong>Trozos de un solo color.</strong> Cada trozo de palito lleva un único color y se corta donde cambia el color de la imagen. Se pinta más fácil (un palito, un color), pero hay más cortes. Los cuadritos cortados dan el aspecto de un mosaico clásico, aunque son la opción más laboriosa.</p>
-      <p><strong>Plantilla a tamaño real.</strong> Imprime el plano a la medida exacta del mosaico, en una o varias hojas A4, Carta o A3. Pega la plantilla sobre el cartón y coloca los palitos encima: no hace falta medir nada. Imprime siempre al 100 % («tamaño real»), sin «ajustar a la página».</p>
-      <p><strong>Relieve.</strong> Para que el mosaico tenga profundidad, algunos colores pueden llevar una o más capas extra de palitos pegadas encima de la base. Por ejemplo, en una carita los ojos y la boca pueden sobresalir. La guía trae una página por capa y la vista 3D te muestra cómo quedará.</p>
-      <p><strong>Consejos.</strong> Usa cola blanca o silicona fría para pegar, y pinta los palitos antes de pegarlos con témpera o acrílico. Si solo tienes una caja de témperas escolar, elige «Pinta con lo que tienes». Mide el grosor real de tus palitos: varía según la marca, y en los ajustes avanzados puedes poner las medidas exactas.</p>
+      <p class="intro">Un mosaico de palitos es una imagen armada con palitos de madera pegados uno al lado del otro sobre una base de cartón. En cada país tienen otro nombre: palitos de chupete en Perú, palitos de helado en Argentina, Chile o España y palitos de paleta en México o Colombia, pero son los mismos palitos de unos 11 cm por 1 cm. Es una manualidad clásica en el colegio porque son baratos, fáciles de pintar y no necesitan herramientas especiales. Lo difícil siempre ha sido pasar un dibujo a los palitos sin que se deforme: esta herramienta hace ese cálculo por ti.</p>
+      <div class="guia">
+        <article><h3>Palitos enteros pintados</h3><p>Es la forma más rápida de armar. Los palitos se colocan en filas, desfasados como los ladrillos de una pared para que el mosaico quede firme, y cada palito se pinta por tramos siguiendo los números del plano. Así casi no hay que cortar.</p></article>
+        <article><h3>Trozos de un solo color</h3><p>Cada trozo de palito lleva un único color y se corta donde cambia el color de la imagen. Se pinta más fácil (un palito, un color), pero hay más cortes. Los cuadritos cortados dan el aspecto de un mosaico clásico, aunque son la opción más laboriosa.</p></article>
+        <article><h3>Plantilla a tamaño real</h3><p>Imprime el plano a la medida exacta del mosaico, en una o varias hojas A4, Carta o A3. Pega la plantilla sobre el cartón y coloca los palitos encima: no hace falta medir nada. Imprime siempre al 100 % («tamaño real»), sin «ajustar a la página».</p></article>
+        <article><h3>Relieve</h3><p>Para que el mosaico tenga profundidad, algunos colores pueden llevar una o más capas extra de palitos pegadas encima de la base. Por ejemplo, en una carita los ojos y la boca pueden sobresalir. La guía trae una página por capa y la vista 3D te muestra cómo quedará.</p></article>
+        <article><h3>Consejos</h3><p>Usa cola blanca o silicona fría para pegar, y pinta los palitos antes de pegarlos con témpera o acrílico. Si solo tienes una caja de témperas escolar, elige «Pinta con lo que tienes». Mide el grosor real de tus palitos: varía según la marca, y en los ajustes avanzados puedes poner las medidas exactas.</p></article>
+      </div>
 
       <!-- PEGA AQUÍ TU CÓDIGO DE ADSENSE (bloque dentro del contenido) -->
       <div class="ad-slot ad-content" aria-hidden="true"><span>Publicidad</span></div>
@@ -439,9 +447,10 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script defer src="app.js?v=20261116"></script>
-<script defer src="recorte.js?v=20261116"></script>
-<script defer src="descargas.js?v=20261116"></script>
-<script defer src="vista3d.js?v=20261116"></script>
+<script defer src="app.js?v=20261225"></script>
+<script defer src="recorte.js?v=20261225"></script>
+<script defer src="vista3d.js?v=20261225"></script>
+<script defer src="mesa.js?v=20261225"></script>
+<script defer src="descargas.js?v=20261225"></script>
 </body>
 </html>

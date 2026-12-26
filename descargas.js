@@ -559,7 +559,7 @@
   async function shareImage() {
     const R = api.result();
     if (!R || !R.nPieces) return null;
-    try { await Promise.all([document.fonts.load('170px Anton'), document.fonts.load('800 46px Nunito')]); } catch (_) { /* letra de respaldo */ }
+    try { await Promise.all([document.fonts.load('900 150px Rubik'), document.fonts.load('700 46px Rubik')]); } catch (_) { /* letra de respaldo */ }
     const W = 1080, H = 1350;
     const c = document.createElement('canvas');
     c.width = W; c.height = H;
@@ -568,23 +568,23 @@
     x.fillRect(0, 0, W, H);
     x.textAlign = 'center';
     x.fillStyle = hex(ORANGE);
-    x.font = '170px Anton, Impact, sans-serif';
+    x.font = '900 150px Rubik, sans-serif';
     x.fillText('PALITARTE', W / 2, 220);
     const img = api.renderMosaicImage(R, 900);
     const s = Math.min(880 / img.width, 800 / img.height);
     x.drawImage(img, (W - img.width * s) / 2, 270 + (800 - img.height * s) / 2, img.width * s, img.height * s);
     x.fillStyle = hex(NAVY);
-    x.font = '800 46px Nunito, sans-serif';
+    x.font = '700 46px Rubik, sans-serif';
     x.fillText('Mi mosaico de ' + api.stickName(), W / 2, 1150);
     x.fillStyle = hex(MUTED);
-    x.font = '700 34px Nunito, sans-serif';
+    x.font = '500 34px Rubik, sans-serif';
     x.fillText(`${fmt(R.sticks)} palitos · ${cm(R.usedCols * R.ancho)} × ${cm(R.usedRows * R.ancho)} cm`, W / 2, 1203);
     x.fillStyle = hex(ORANGE);
     x.beginPath();
     if (x.roundRect) x.roundRect(W / 2 - 340, 1236, 680, 72, 36); else x.rect(W / 2 - 340, 1236, 680, 72);
     x.fill();
     x.fillStyle = hex(NAVY);
-    x.font = '800 32px Nunito, sans-serif';
+    x.font = '700 32px Rubik, sans-serif';
     x.fillText('Hazlo gratis en ' + SITE, W / 2, 1283);
     return new Promise((resolve) => c.toBlob(resolve, 'image/png'));
   }
