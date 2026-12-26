@@ -257,7 +257,7 @@ summary { cursor: pointer; font-weight: 700; font-size: 15px; }
 }
 #out { display: block; margin: 0 auto; }
 .canvas-wrap.editing #out { cursor: crosshair; touch-action: none; }
-canvas[hidden], #empty[hidden] { display: none; }
+canvas[hidden], #out[hidden], #empty[hidden] { display: none; }
 #empty { color: var(--muted); text-align: center; margin: 80px 0; }
 
 /* Imagen: recortar */
